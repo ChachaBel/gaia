@@ -1,0 +1,43 @@
+<h1>Produits</h1>
+
+<div id="products"></div>
+
+<script type="module">
+
+import { db } from "../firebase/firebase.js"
+import { collection, getDocs, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js"
+
+const productsContainer = document.getElementById("products")
+
+const querySnapshot = await getDocs(collection(db,"products"))
+
+querySnapshot.forEach((docu)=>{
+
+const data = docu.data()
+
+productsContainer.innerHTML += `
+
+<div class="product">
+
+<img src="${data.image}" width="80">
+
+<h3>${data.name}</h3>
+
+<p>${data.price} DA</p>
+
+<button onclick="deleteProduct('${docu.id}')">Supprimer</button>
+
+</div>
+
+`
+
+})
+
+window.deleteProduct = async function(id){
+
+await deleteDoc(doc(db,"products",id))
+
+location.reload()
+
+}
+</script>

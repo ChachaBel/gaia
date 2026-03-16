@@ -1,0 +1,34 @@
+<h1>Ajouter produit</h1>
+
+<input id="name" placeholder="Nom produit">
+
+<input id="price" placeholder="Prix">
+
+<input id="image" placeholder="Image URL">
+
+<button onclick="addProduct()">Ajouter</button>
+
+<script type="module">
+
+import { db } from "../firebase/firebase.js"
+import { addDoc, collection } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js"
+
+window.addProduct = async function(){
+
+const name = document.getElementById("name").value
+const price = document.getElementById("price").value
+const image = document.getElementById("image").value
+
+await addDoc(collection(db,"products"),{
+
+name:name,
+price:price,
+image:image
+
+})
+
+alert("Produit ajouté")
+
+}
+
+</script>
